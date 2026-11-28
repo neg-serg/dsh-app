@@ -505,6 +505,45 @@ rec {
               - id: qwen3.8-max
                 name: Qwen3.8-Max (1M tokens, 90 days)
                 contextWindow: 262144
+          # kimi: Kimi Code, included in the kimi.com membership (Plus and above;
+          # legacy Andante+). The key is created in the Kimi Code Console and
+          # draws on the membership quota, not on Open Platform credits. k3.1-pro
+          # is thinking-only — a request with thinking disabled returns 400 — and
+          # 1M context is a Pro-tier feature, so the catalog declares the 256K
+          # window every plan with Kimi Code has. Both regional routes answer
+          # with this key; api.kimi.ai is the overseas one.
+          kimi:
+            displayName: Kimi Code (membership)
+            api: openai-completions
+            baseURL: https://api.kimi.ai/coding/v1
+            apiKeyEnv: KIMI_API_KEY
+            defaultContextWindow: 262144
+            defaultMaxTokens: 16384
+            models:
+              - id: k3.1-pro
+                name: Kimi K3.1 Pro (thinking only)
+                contextWindow: 262144
+                input:
+                  - text
+                  - image
+              - id: k3.1-pro-highspeed
+                name: Kimi K3.1 Pro Highspeed
+                contextWindow: 262144
+                input:
+                  - text
+                  - image
+              - id: k3-256k
+                name: Kimi K3 256K
+                contextWindow: 262144
+                input:
+                  - text
+                  - image
+              - id: kimi-for-coding
+                name: Kimi K2.8 Preview (Kimi for Coding)
+                contextWindow: 262144
+                input:
+                  - text
+                  - image
     # agent-default-model: deployment default for new sessions (module:
     # dsh-terminal-plugins.nix). Runtime switches revert on the next rebuild or
     # login, when the caretaker restores this row.
