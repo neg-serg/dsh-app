@@ -508,9 +508,10 @@ rec {
           # kimi: Kimi Code, included in the kimi.com membership (Plus and above;
           # legacy Andante+). The key is created in the Kimi Code Console and
           # draws on the membership quota, not on Open Platform credits. k3.1-pro
-          # is thinking-only — a request with thinking disabled returns 400 — and
-          # 1M context is a Pro-tier feature, so the catalog declares the 256K
-          # window every plan with Kimi Code has. Both regional routes answer
+          # is thinking-only — a request with thinking disabled returns 400. The
+          # context window follows what the API publishes per id: 1,048,576 for
+          # the K3/K3.1 models and kimi-for-coding (1M is a Pro-and-above plan
+          # feature), 262,144 for the 256K variants. Both regional routes answer
           # with this key; api.kimi.ai is the overseas one.
           kimi:
             displayName: Kimi Code (membership)
@@ -522,13 +523,13 @@ rec {
             models:
               - id: k3.1-pro
                 name: Kimi K3.1 Pro (thinking only)
-                contextWindow: 262144
+                contextWindow: 1048576
                 input:
                   - text
                   - image
               - id: k3.1-pro-highspeed
                 name: Kimi K3.1 Pro Highspeed
-                contextWindow: 262144
+                contextWindow: 1048576
                 input:
                   - text
                   - image
@@ -540,7 +541,7 @@ rec {
                   - image
               - id: kimi-for-coding
                 name: Kimi K2.8 Preview (Kimi for Coding)
-                contextWindow: 262144
+                contextWindow: 1048576
                 input:
                   - text
                   - image
