@@ -8,7 +8,7 @@
 # bundle patch layer) and the directory is dead — nothing reads it. The shipped
 # presets live as `presets/<id>.patch.yml` inside the dsh-web-app bundle, which
 # the tui profile does not mount; the dsh-TUI bundle only wires the registry
-# itself (default `standard`). So this deployment declares the two presets it
+# itself (default `standard`). So this deployment declares the three presets it
 # uses, as rows in the profile patch layer written by `dsh-patch tui-preset`
 # from the data below.
 #
@@ -44,6 +44,14 @@ let
           name = "tool-bootstrap.mjs";
         }
       ];
+    }
+    {
+      id = "micro";
+      name = "Micro — tiny";
+      order = 3;
+      description = "The smallest usable mode: a one-tool agent (bash only) whose persona is the entire system prompt, for routes whose window cannot fit the full catalogue (~23 KB of sections and tool schemas). Switching: /mode micro; run it with a low /effort level.";
+      plugins = ./presets/micro/agent.cordis.yml;
+      sidecars = [ ];
     }
     {
       id = "fast";

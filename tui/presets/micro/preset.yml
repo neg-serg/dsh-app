@@ -1,0 +1,3 @@
+name: Micro — tiny
+description: "The smallest usable mode: a one-tool agent (bash only) whose persona is the entire system prompt, for routes whose window cannot fit the full catalogue (~23 KB of sections and tool schemas). Switching: /mode micro; run it with a low /effort level."
+order: 3

@@ -1,0 +1,58 @@
+# The `micro` agent preset: the smallest prompt that still runs an agent loop.
+#
+# Built for routes whose context is measured in single-digit thousands of
+# tokens (an anonymous gateway, a 4k/8k local model). The full profile prompt
+# and tool catalogue are ~23 KB there — more than the window itself, so every
+# turn dies before the model sees it. Here the persona IS the system prompt
+# (`complete: true` suppresses every other section: workspace instructions,
+# skill catalogue, plan-mode rules, runtime context, tool guidance) and the
+# only tool is a persistent shell whose description is one line.
+#
+# Row provenance: a strict subset of the `fast` preset's rows, which mount in
+# this profile already; `dsh-persona`, `dsh-terminal`, `dsh-terminal-bash` and
+# `dsh-tool-bash-persistent` all ship with the harness. Nothing here reads the
+# host registries except the sandboxed `ctx.fs`/subprocess the shell uses.
+#
+# Switching: /mode micro (the dsh-mode plugin lists every declared preset).
+# Pair it with a low `/effort` level: small models burn their window on
+# reasoning before they emit a tool call.
+
+# The persona is the complete system prompt; no other section can add text.
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    prefix: |-
+      You are a minimal coding agent with a very small context window.
+      Answer in the user's language (Russian unless asked otherwise).
+      You have one tool: bash. Inspect files with cat/sed, edit with sed -i
+      or a heredoc, run the project's own test command.
+      Work in small steps and keep output short: do not repeat the question,
+      do not narrate what you are about to do, call the tool.
+      State the result in one short line when the job is done.
+    complete: true
+    includeRuntimeContext: false
+
+# The PTY registry is an agent-owned service, so it lives in an entry-local
+# realm (the same shape `fast` uses); the backend still consumes the host
+# sandbox policy and subprocess implementation.
+- id: persistent-shell
+  name: cordis:group
+  group: true
+  isolate:
+    terminals: true
+  config:
+    - id: pty
+      name: '@deepseek-ai/dsh-terminal'
+
+    - id: terminal-bash
+      name: '@deepseek-ai/dsh-terminal-bash'
+      config:
+        timeoutMs: 300000
+
+    - id: persistent-bash
+      name: '@deepseek-ai/dsh-tool-bash-persistent'
+      config:
+        timeoutMs: 300000
+        description: |-
+          Run a bash command in the workspace; state persists between calls.
+          Read with cat/sed, edit with sed -i or a heredoc, keep output small.

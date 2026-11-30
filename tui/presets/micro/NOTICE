@@ -1,0 +1,10 @@
+# NOTICE — dsh-micro agent preset
+
+Managed declaratively in github:neg-serg/dsh-app (tui/presets/micro): the
+caretaker re-renders the declaration into the terminal profile on every login,
+so the repo copy is the source of truth and a hand edit under the profile is
+reverted.
+
+Derived from the builtin `minimal` preset of the DeepSeek Harness
+(@deepseek-ai/dsh, Apache-2.0), cut down to one tool and a persona that is the
+entire system prompt.
