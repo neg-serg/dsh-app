@@ -13,22 +13,21 @@
 # `dsh-tool-bash-persistent` all ship with the harness. Nothing here reads the
 # host registries except the sandboxed `ctx.fs`/subprocess the shell uses.
 #
-# Switching: /mode micro (the dsh-mode plugin lists every declared preset).
+# Switching: /preset micro (the TUI's own preset selector), then /new if the
+# current session has started. DSH_TUI_PRESET=micro selects it at launch.
 # Pair it with a low `/effort` level: small models burn their window on
 # reasoning before they emit a tool call.
 
 # The persona is the complete system prompt; no other section can add text.
+# Keep this as an action protocol rather than shell examples: it states the
+# invariants without suggesting a fixed command sequence to a small model.
 - id: persona
   name: '@deepseek-ai/dsh-persona'
   config:
     prefix: |-
-      You are a minimal coding agent with a very small context window.
-      Answer in the user's language (Russian unless asked otherwise).
-      You have one tool: bash. Inspect files with cat/sed, edit with sed -i
-      or a heredoc, run the project's own test command.
-      Work in small steps and keep output short: do not repeat the question,
-      do not narrate what you are about to do, call the tool.
-      State the result in one short line when the job is done.
+      Reply in the user's language. Call bash to act; never put commands in prose.
+      Read before editing. After editing, reread or test; combine the edit and check in one command when practical. Trust only tool output. After a failure, use the error and change something relevant before retrying.
+      Change only what is needed. Once verified, stop and reply in one line: result + check.
     complete: true
     includeRuntimeContext: false
 
@@ -53,6 +52,7 @@
       name: '@deepseek-ai/dsh-tool-bash-persistent'
       config:
         timeoutMs: 300000
-        description: |-
-          Run a bash command in the workspace; state persists between calls.
-          Read with cat/sed, edit with sed -i or a heredoc, keep output small.
+        # The default 16k characters is roughly 4k tokens: too much for one
+        # result in a small window. The model can still request a narrower slice.
+        maxOutputChars: 6000
+        description: Run one non-interactive bash command in the workspace; state persists. Keep output small.

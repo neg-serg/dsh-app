@@ -49,7 +49,7 @@ let
       id = "micro";
       name = "Micro — tiny";
       order = 3;
-      description = "The smallest usable mode: a one-tool agent (bash only) whose persona is the entire system prompt, for routes whose window cannot fit the full catalogue (~23 KB of sections and tool schemas). Switching: /mode micro; run it with a low /effort level.";
+      description = "The smallest usable mode: a one-tool agent (bash only) whose persona is the entire system prompt, for routes whose window cannot fit the full catalogue (~23 KB of sections and tool schemas). Switching: /preset micro, then /new for a started session; run it with a low /effort level.";
       plugins = ./presets/micro/agent.cordis.yml;
       sidecars = [ ];
     }
