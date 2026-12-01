@@ -364,22 +364,8 @@ rec {
           # call proves that a route can drive an agent loop.
           # Keys live in ~/.config/dsh/free-llm.env, sourced by the dsh wrapper
           # (dsh.nix), which also routes Node's fetch through the local
-          # sing-box HTTP inbound — google is blocked on a direct connection
-          # from this region.
+          # sing-box HTTP inbound.
           #
-          # google: pi-ai's *native* google-generative-ai route, not the
-          # OpenAI-compatible endpoint. The compatible path cannot drive this
-          # harness: it answers a plain chat, then the first tool-call turn
-          # dies with "INVALID_REQUEST: 400 status code (no body)" — pi-ai
-          # sends `store: false`, which that endpoint refuses, and a Gemini 3
-          # tool call carries an opaque thought signature that the compatible
-          # path drops, so the follow-up request cannot be replayed. The
-          # native route carries both and surfaces real 429 QUOTA errors.
-          # Free tier per project: Flash-Lite is the wide lane (500 requests a
-          # day), Flash the narrow one (20/day), so the wide lane is listed
-          # first — the picker's first entry is the one that survives a day.
-          # The free tier trains on what it is sent — do not put private code
-          # through it.
           # ollama: the local daemon on 127.0.0.1:11434 has its own store (the
           # same Qwen3.8-27B at Q4_K_M, 262k, plus the abliterated 8B vision
           # model). Its /v1 is OpenAI-compatible and ignores the key; the
@@ -402,40 +388,6 @@ rec {
               - id: qwen3-vl-abliterated:8b
                 name: Qwen3-VL-8B abliterated (Ollama)
                 contextWindow: 32768
-                input:
-                  - text
-                  - image
-          google:
-            displayName: Gemini API (free tier)
-            apiKeyEnv: GEMINI_API_KEY
-            models:
-              - id: gemini-3.5-flash-lite
-                name: Gemini 3.5 Flash-Lite (free tier, 500/day)
-                contextWindow: 1048576
-                input:
-                  - text
-                  - image
-              - id: gemini-3.1-flash-lite
-                name: Gemini 3.1 Flash-Lite (free tier)
-                contextWindow: 1048576
-                input:
-                  - text
-                  - image
-              - id: gemini-3.6-flash
-                name: Gemini 3.6 Flash (free tier, 20/day)
-                contextWindow: 1048576
-                input:
-                  - text
-                  - image
-              - id: gemini-3.5-flash
-                name: Gemini 3.5 Flash (free tier)
-                contextWindow: 1048576
-                input:
-                  - text
-                  - image
-              - id: gemini-3-flash-preview
-                name: Gemini 3 Flash Preview (free tier)
-                contextWindow: 1048576
                 input:
                   - text
                   - image
