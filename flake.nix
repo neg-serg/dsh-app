@@ -31,9 +31,10 @@
         }
       );
 
-      # CI gate: building the harness is the check the packaging has.
-      checks = forAllSystems (system: {
-        build = self.packages.${system}.default;
+      # CI gate: building the harness is the check the packaging has. The
+      # `forAllSystems` argument is a package set, not a system name.
+      checks = forAllSystems (pkgs: {
+        build = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
       });
     };
 }
