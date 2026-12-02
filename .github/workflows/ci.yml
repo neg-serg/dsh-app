@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # The check is the full npm build of the harness, which is minutes on a
+      # runner. `--no-build` still evaluates the recipe and its dependency
+      # hashes, which is what a push can break; the build happens where the
+      # harness is installed.
+      - name: Evaluate the recipe
+        run: nix flake check --no-build -L
